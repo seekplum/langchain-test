@@ -1,0 +1,181 @@
+[project]
+name = "langchain-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb",
+    "google-search-results>=2.4.2",
+    "langchain>=0.3.28",
+    "openai>=2.31.0",
+    "unstructured",
+    "pinecone-client",
+    "youtube-transcript-api",
+    "pytube",
+    "ipykernel",
+    "langchain-openai>=1.1.12",
+    "langchain-community>=0.4.1",
+    "pydantic-settings>=2.13.1",
+]
+
+[dependency-groups]
+dev = [
+    "autoflake>=2.3.3",
+    "bandit[toml]>=1.9.4",
+    "black>=26.3.1",
+    "flake8>=7.3.0",
+    "flake8-pyproject>=1.2.4",
+    "isort>=8.0.1",
+    "mypy>=1.20.1",
+    "pylint>=4.0.5",
+    "pytest>=9.0.3",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+default=true
+
+[tool.pylint]
+ignore-patterns = ["tests"]
+disable = [
+  "redefined-outer-name",
+  "unused-argument",
+  "redefined-builtin",
+  "wrong-import-order",
+  "unused-variable",
+  "too-many-statements",
+  "ungrouped-imports",
+  "use-list-literal",
+  "super-init-not-called",
+  "consider-using-with"
+]
+
+[tool.pylint.master]
+ignore = ["tests"]
+job = 0
+extension-pkg-whitelist = "pydantic"
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.similarities]
+ignore-imports = "yes"
+
+[tool.pylint.basic]
+argument-naming-style = "any"
+attr-naming-style = "any"
+function-naming-style = "any"
+method-naming-style = "any"
+variable-naming-style = "any"
+
+[tool.pylint.message_control]
+disable = ["duplicate-code", "missing-docstring", "logging-fstring-interpolation", "superfluous-parens", "broad-except", "unnecessary-lambda", "use-dict-literal"]
+enable = ["redefined-outer-name", "deprecated-method"]
+
+[tool.pylint.design]
+min-public-methods = 0
+max-args = 7
+max-positional-arguments=8
+
+[tool.mypy]
+plugins = "pydantic.mypy"
+ignore_missing_imports = true
+mypy_path = "mystubs"
+exclude = []
+
+[[tool.mypy.overrides]]
+module = [
+  "app.*",
+  "sdk.*",
+  "tests.*",
+  "manage.*"
+]
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+addopts = " -svv --cov=app"
+minversion = "6.0"
+testpaths = [
+  "tests",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if __name__ == .__main__.:",
+]
+fail_under = 50.0
+show_missing = true
+skip_covered = true
+skip_empty = true
+sort = "miss"
+
+[tool.coverage.path]
+source = "app"
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+multi_line_output = 3
+include_trailing_comma = true
+line_length = 120
+force_grid_wrap = 0
+profile = "black"
+src_paths = ["app", "tests"]
+use_parentheses = true
+known_first_party = ["sdk"]
+
+[tool.flake8]
+ignore = ['B008', 'W503', 'E203', 'B042']
+max-line-length = 120
+max-complexity = 12
+exclude = [
+  '.git',
+  '__pycache__',
+  '.mypy_cache',
+  '.pytest_cache',
+  'test.py'
+]
+extend-immutable-calls = []
+
+[tool.ruff]
+line-length = 120
+exclude = [".git", ".venv"]
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+select = ["E", "F", "B", "R"]
+ignore = ["E501"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "F401",  # unused-import
+    "I001",  # unsorted-imports. Import block is un-sorted or un-formatted
+]
+"tests/**/*.py" = [
+    "F401",  # unused-import
+]
+
+[tool.ruff.flake8-bugbear]
+extend-immutable-calls = []
+
+[tool.bandit]
+exclude_dirs = [
+  '.git',
+  '__pycache__',
+  '.mypy_cache',
+  '.pytest_cache',
+  'test.py'
+]
+skips = ['B110', 'B311', 'B105', 'B106', 'B403', 'B413', 'B301']
+
+[tool.bandit.assert_used]
+skips = ['./tests/*', 'tests/*', '*_test.py', '*test_*.py']
+
